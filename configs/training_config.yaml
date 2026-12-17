@@ -1,0 +1,41 @@
+model:
+  base_model_id: mistralai/Mixtral-8x7B-Instruct-v0.1
+  fine_tuned_model_id: ""
+  trust_remote_code: false
+
+dataset:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  train_file: data/processed/train.jsonl
+  validation_file: data/processed/validation.jsonl
+  test_file: data/processed/test.jsonl
+
+training:
+  enabled: false
+  epochs: 3
+  learning_rate: 0.0002
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  max_sequence_length: 2048
+  lora_rank: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  optimizer: adamw_torch
+  scheduler: cosine
+  warmup_ratio: 0.03
+  gradient_clipping: 1.0
+
+evaluation:
+  output_dir: results
+  base_model_id: mistralai/Mixtral-8x7B-Instruct-v0.1
+  fine_tuned_model_id: ""
+
+inference:
+  model_id: mistralai/Mixtral-8x7B-Instruct-v0.1
+  temperature: 0.1
+  max_new_tokens: 512
+  max_batch_size: 16
+
+seed: 42
+output_dir: results/model
